@@ -316,7 +316,7 @@ SAFEGUARD_THRESHOLDS = {
         "note": "Apply ordinally due to 2025 WGI revision changing scales",
     },
     "C_reversal_risk": {
-        "resource_rents_trigger": 0.30,  # 30% of GDP
+        "resource_rents_trigger": 30.0,  # 30% of GDP (PERCENT units, matching the WB data)
         "youth_unemployment_compound": 0.25,  # 25%
         "description": "Democratic transition + weak P4 = reversal risk",
     },
