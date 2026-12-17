@@ -212,13 +212,15 @@ def evaluate_safeguard_c(pillars: dict, context: dict) -> dict:
 
     # Assess severity (treat explicit None context values as absent/0)
     thresholds = SAFEGUARD_THRESHOLDS["C_reversal_risk"]
-    resource_rents = context.get("resource_rents_pct_gdp") or 0
+    resource_rents = context.get("resource_rents_pct_gdp") or 0  # PERCENT of GDP
     youth_unemp = context.get("youth_unemployment") or 0
     growth = context.get("growth_trajectory", "growing")
 
     severity_factors = []
     if resource_rents > thresholds["resource_rents_trigger"]:
-        severity_factors.append(f"resource rents {resource_rents:.1%} > 30%")
+        severity_factors.append(
+            f"resource rents {resource_rents:.1f}% > {thresholds['resource_rents_trigger']:.0f}%"
+        )
     if growth in ("stagnant", "declining"):
         severity_factors.append(f"growth trajectory: {growth}")
     if context.get("oda_dependent", False):
